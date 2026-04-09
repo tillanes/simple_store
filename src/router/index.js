@@ -8,7 +8,7 @@ const router = createRouter({
       component: () => import('../views/homeView.vue')
     },
         {
-      path: '/products',
+      path: '/products/:id',
       component: () => import('../views/productsView.vue')
     },
 

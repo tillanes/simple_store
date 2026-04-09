@@ -9,7 +9,7 @@ const router = useRouter()
 
     
     <div class="container">
-        <div @click="router.push('/products')">Shirts</div>
+        <div @click="router.push('/products/1')">Shirts</div>
         <div>pants</div>
         <div>jacket</div>
         <div>Caps</div>
