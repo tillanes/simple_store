@@ -1,6 +1,7 @@
 <script setup >
 import { useRoute } from 'vue-router';
 import { clothes } from '../data.js';
+import ProductCard from '../components/productCard.vue';
 
 const route = useRoute();
 
@@ -14,12 +15,7 @@ const items = clothes[categoryID]
 <template>
     <h1>Product view</h1>
     <ul id="clothes">
-        <li v-for="item in items">
-            <img :src="item.img" />
-            <p>{{ item.name }}</p>
-            <p>{{ item.price }}</p>
-            
-        </li>
+            <ProductCard v-for="item in items" :key="item.id" :item="item"></ProductCard>
     </ul>
 </template>
 
