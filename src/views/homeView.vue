@@ -1,5 +1,7 @@
 <script setup>
-import { useRouter } from 'vue-router';
+import { useRouter} from 'vue-router';
+
+
 
 const router = useRouter()
 </script>
@@ -10,7 +12,7 @@ const router = useRouter()
     
     <div class="container">
         <div @click="router.push('/products/1')">Shirts</div>
-        <div>pants</div>
+        <div @click="router.push('/products/2')">pants</div>
         <div>jacket</div>
         <div>Caps</div>
     </div>
