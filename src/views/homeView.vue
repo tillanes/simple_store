@@ -1,8 +1,6 @@
 <script setup>
 import { useRouter} from 'vue-router';
 
-
-
 const router = useRouter()
 </script>
 
@@ -26,7 +24,6 @@ const router = useRouter()
   padding-top: 150px;
   justify-content: center;
   justify-content: space-evenly;
-  /*background-color: green;*/
   padding: auto;
 }
 
