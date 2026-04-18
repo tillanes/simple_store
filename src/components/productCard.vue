@@ -10,12 +10,10 @@ const router = useRouter();
 </script>
 
 <template>
-  <div>
-    <li @click="router.push(`/oneProduct/${item.id}`)" >
+  <div @click="router.push(`/oneProduct/${item.id}`)">
       <img :src="item.img" />
       <p>{{ item.name }}</p>
       <p>{{ item.price }}</p>
-    </li>
     <button id="knapp" @click="store.addItem(item)">press</button>
   </div>
 </template>
