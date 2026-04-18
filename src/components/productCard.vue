@@ -14,8 +14,9 @@ const router = useRouter();
       <img :src="item.img" />
       <p>{{ item.name }}</p>
       <p>{{ item.price }}</p>
-    <button id="knapp" @click="store.addItem(item)">press</button>
+      <button id="knapp" @click.stop="store.addItem(item)">press</button>
   </div>
+  
 </template>
 
 <style scoped>
@@ -23,5 +24,6 @@ const router = useRouter();
     width: 60px;
     height: 20px;
     font-size: 15px;
+    
 }
 </style>

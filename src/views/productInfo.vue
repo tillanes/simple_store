@@ -43,10 +43,5 @@ const item = allItems.find(i => i.id == route.params.id);
 #knapp{
     font-size: 17px;
 }
-#cart{
-    position: fixed;
-    top: 60px;
-    right: 125px;
-    font-size: 45px;
-}
+
 </style>
