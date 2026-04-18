@@ -1,6 +1,7 @@
 <script setup >
 import { useRoute } from 'vue-router';
 import { clothes } from '../data.js';
+import cartC from '../components/shoppingchart.vue'
 import ProductCard from '../components/productCard.vue';
 
 const route = useRoute();
@@ -13,10 +14,12 @@ const items = clothes[categoryID]
 
 
 <template>
+    <cartC id="cart"></cartC>
     <h1>Product view</h1>
     <ul id="clothes">
             <ProductCard v-for="item in items" :key="item.id" :item="item"></ProductCard>
     </ul>
+    
 </template>
 
 <style scoped>
@@ -30,4 +33,8 @@ const items = clothes[categoryID]
         padding: 15px;
     }
 
+    #cart{
+        float: right;
+        margin-right: 80px;
+    }
 </style>

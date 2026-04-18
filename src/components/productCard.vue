@@ -1,5 +1,5 @@
 <script setup>
-import { useCart } from '../stores/store.js'
+import { useCart } from '../stores/cart.js'
 defineProps(['item']);
 
 const store = useCart();
@@ -13,7 +13,7 @@ const store = useCart();
       <p>{{ item.name }}</p>
       <p>{{ item.price }}</p>
     </li>
-    <button id="knapp" @click="store.increment()">press</button>
+    <button id="knapp" @click="store.addItem(item)">press</button>
   </div>
 </template>
 

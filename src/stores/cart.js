@@ -1,11 +1,16 @@
 import { defineStore } from 'pinia'
 
 export const useCart = defineStore('cart', {
-  state: () => ({ cart: 0 }),
+  state: () => ({
+    cart: []
+  }),
+
   getters: {
     count: (state) => state.cart  
   },
-  actions: {
-    increment() { this.cart++ }
+ actions: {
+    addItem(product) {        
+      this.cart.push(product)
+    }
   }
 })
