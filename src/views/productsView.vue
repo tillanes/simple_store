@@ -1,9 +1,8 @@
 <script setup >
 import { useRoute } from 'vue-router';
 import { clothes } from '../data.js';
-import cartC from '../components/shoppingchart.vue'
 import ProductCard from '../components/productCard.vue';
-import router from '@/router/index.js';
+
 
 const route = useRoute();
 
@@ -15,7 +14,6 @@ const items = clothes[categoryID]
 
 
 <template>
-    <cartC id="cart"></cartC>
     <h1>Product view</h1>
     <ul id="clothes">
             <ProductCard v-for="item in items" :key="item.id" :item="item"></ProductCard>

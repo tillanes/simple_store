@@ -1,7 +1,10 @@
-<script setup></script>
+<script setup>
+</script>
 
 <template>
-    <p>cart icon</p>
+    <i class="pi pi-shopping-cart"></i>
+
+
 </template>
 
 <style scoped></style>
