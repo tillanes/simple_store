@@ -1,14 +1,17 @@
 <script setup>
 import { useCart } from '../stores/cart.js'
+import { useRouter } from 'vue-router';
 defineProps(['item']);
 
 const store = useCart();
+
+const router = useRouter();
 
 </script>
 
 <template>
   <div>
-    <li>
+    <li @click="router.push(`/oneProduct/${item.id}`)" >
       <img :src="item.img" />
       <p>{{ item.name }}</p>
       <p>{{ item.price }}</p>

@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router';
 import { clothes } from '../data.js';
 import cartC from '../components/shoppingchart.vue'
 import ProductCard from '../components/productCard.vue';
+import router from '@/router/index.js';
 
 const route = useRoute();
 
