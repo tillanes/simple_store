@@ -1,7 +1,8 @@
 <script setup>
 import { useCart } from '../stores/cart.js'
 import { useRouter } from 'vue-router';
-defineProps(['item']);
+const props = defineProps(['item','categoryID']);
+
 
 const store = useCart();
 
@@ -10,8 +11,8 @@ const router = useRouter();
 </script>
 
 <template>
-  <div @click="router.push(`/oneProduct/${item.id}`)">
-      <img :src="item.img" />
+  <div @click="router.push(`/oneProduct/${categoryID}/${item.id}`)">
+      <img id="image":src="item.img" />
       <p>{{ item.name }}</p>
       <p>{{ item.price }}</p>
       <button id="knapp" @click.stop="store.addItem(item)">press</button>
@@ -25,5 +26,9 @@ const router = useRouter();
     height: 20px;
     font-size: 15px;
     
+}
+#image {
+    width: 200px;
+    height: auto;
 }
 </style>

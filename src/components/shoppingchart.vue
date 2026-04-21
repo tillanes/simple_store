@@ -6,7 +6,7 @@ const store = useCart()
 const showBasket = ref(false)
 watch(() => store.count, (newCount) => {
     if (newCount === 0) showBasket.value = false
-})
+})  
 const showLogo = computed(() => store.count > 0)
 
 

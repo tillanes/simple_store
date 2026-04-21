@@ -1,22 +1,26 @@
 <script setup >
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { clothes } from '../data.js';
 import ProductCard from '../components/productCard.vue';
 
 
 const route = useRoute();
+const router = useRouter();
 
 const categoryID = route.params.id;
-
+/*console.log('categoryID:', categoryID)
+console.log('items:', clothes[categoryID])
+*/
 const items = clothes[categoryID]
 
 </script>
 
 
 <template>
-    <h1>Product view</h1>
+    <i @click="router.back()"class="pi pi-arrow-left" id="arrow" ></i>
+    <h1 id="title">Products</h1>
     <ul id="clothes">
-            <ProductCard v-for="item in items" :key="item.id" :item="item"></ProductCard>
+            <ProductCard v-for="item in items" :key="item.id" :item="item" :categoryID="categoryID"></ProductCard>
     </ul>
     
 </template>
@@ -35,5 +39,14 @@ const items = clothes[categoryID]
     #cart{
         float: right;
         margin-right: 80px;
+    }
+    #arrow{
+    position: relative;
+    font-size: 30px;
+    left: 20px;
+    top: 15px;
+    }
+    #title{
+        text-align: center;
     }
 </style>

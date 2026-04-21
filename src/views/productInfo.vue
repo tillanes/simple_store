@@ -1,47 +1,55 @@
-<script setup>
-import { useRoute } from 'vue-router'
-import { clothes } from '../data.js'
-import { useCart } from '../stores/cart.js'
-import cartC from '../components/shoppingchart.vue'
-defineProps(['item'])
-const route = useRoute();
-const store = useCart();
-const allItems = Object.values(clothes).flat();
-const item = allItems.find(i => i.id == route.params.id);
+    <script setup>
+    import { useRoute, useRouter } from 'vue-router'
+    import { clothes } from '../data.js'
+    import { useCart } from '../stores/cart.js'
+    import cartC from '../components/shoppingchart.vue'
+    defineProps(['item'])
+    const route = useRoute();
 
-</script>
-
-<template>
-    <h1 id="name">{{ item.name }}</h1>
-    <cartC id="cart"></cartC>
-    <img id="image":src="item.img" />
-    <div id="info">
-        <strong>{{ item.price }}</strong>
-        <strong><p>{{ item.description }}</p></strong>
-        <p v-for="(mat, index) in item.material" :key="index">
-            {{ mat }}
-        </p>
-        <button id="knapp" @click="store.addItem(item)">Add to cart</button>
-    </div>
+    const router = useRouter(); 
+    const store = useCart();
+    const item = clothes[route.params.categoryID]
+    ?.find(i => i.id === Number(route.params.id));
     
-</template>
+    </script>
 
-<style scoped>
-#name{
-    text-align: center;
-}
-#image{
-    width: 165px;
-    height: auto;
-    margin-left:275px;
-}
-#info{
-    float: right;
-    padding-right: 275px;
-    padding-top: 75px;
-}
-#knapp{
-    font-size: 17px;
-}
+    <template>
+        <i @click="router.back()"class="pi pi-arrow-left" id="arrow" ></i>
+        <h1 id="name">{{ item.name }}</h1>
+        <cartC id="cart"></cartC>
+        <img id="image":src="item.img" />
+        <div id="info">
+            <strong>{{ item.price }}</strong>
+            <strong><p>{{ item.description }}</p></strong>
+            <p v-for="(mat, index) in item.material" :key="index">
+                {{ mat }}
+            </p>
+            <button id="knapp" @click="store.addItem(item)">Add to cart</button>
+        </div>
+        
+    </template>
 
-</style>
+    <style scoped>
+    #name{
+        text-align: center;
+    }
+    #image{
+        width: 165px;
+        height: auto;
+        margin-left:275px;
+    }
+    #info{
+        float: right;
+        padding-right: 275px;
+        padding-top: 75px;
+    }
+    #knapp{
+        font-size: 17px;
+    }
+    #arrow{
+        position: relative;
+        font-size: 30px;
+        left: 20px;
+        top: 15px;
+    }
+    </style>

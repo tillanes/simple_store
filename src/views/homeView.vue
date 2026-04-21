@@ -11,8 +11,8 @@ const router = useRouter()
     <div class="container">
         <div @click="router.push('/products/1')">Shirts</div>
         <div @click="router.push('/products/2')">pants</div>
-        <div>jacket</div>
-        <div>Caps</div>
+        <div @click="router.push('/products/3')">jacket</div>
+        <div @click="router.push('/products/4')">Caps</div>
     </div>
 
 </template>

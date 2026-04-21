@@ -13,7 +13,7 @@ const router = createRouter({
       component: () => import('../views/productsView.vue')
     },
     {
-        path: '/oneProduct/:id',
+        path: '/oneProduct/:categoryID/:id',
         component: () => import('../views/productInfo.vue')
     },
 
