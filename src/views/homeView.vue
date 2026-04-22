@@ -30,8 +30,9 @@ const router = useRouter()
 .container div {
   padding: 30px;
   font-size: 100x;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(234, 226, 226, 0.5);
   font-size: 30px;
+  cursor: pointer;
 }
 
 
@@ -39,7 +40,6 @@ const router = useRouter()
     color: black;
     text-align: center;
     padding-top: 30px;
-
 }
 
 

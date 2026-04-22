@@ -7,7 +7,8 @@ export const useCart = defineStore('cart', {
 
   getters: {
     cartItems: (state) => state.cart,
-    count: (state) => state.cart.reduce((total, item) => total + item.quantity, 0)
+    count: (state) => state.cart.reduce((total, item) => total + item.quantity, 0),
+    price: (state) => state.cart.reduce((price, item) => price + parseFloat(item.price) * item.quantity, 0)
   },
 actions: {
     addItem(product) {

@@ -2,23 +2,32 @@
 import { useRoute, useRouter } from 'vue-router';
 import { clothes } from '../data.js';
 import ProductCard from '../components/productCard.vue';
-
+import cartC from '../components/shoppingchart.vue'
 
 const route = useRoute();
 const router = useRouter();
 
+
+
 const categoryID = route.params.id;
-/*console.log('categoryID:', categoryID)
+
+console.log('categoryID:', categoryID)
 console.log('items:', clothes[categoryID])
-*/
-const items = clothes[categoryID]
+
+const productobj = clothes[categoryID][0];
+const productType = productobj.type;
+
+
+
+const items = clothes[categoryID];
 
 </script>
 
 
 <template>
     <i @click="router.back()"class="pi pi-arrow-left" id="arrow" ></i>
-    <h1 id="title">Products</h1>
+    <h1 id="title">{{ productType }}</h1>
+    <cartC id="cart"></cartC>
     <ul id="clothes">
             <ProductCard v-for="item in items" :key="item.id" :item="item" :categoryID="categoryID"></ProductCard>
     </ul>

@@ -8,8 +8,12 @@
 
     const router = useRouter(); 
     const store = useCart();
+
+   
+
     const item = clothes[route.params.categoryID]
-    ?.find(i => i.id === Number(route.params.id));
+    .find(i => i.id === Number(route.params.id));
+
     
     </script>
 
@@ -34,9 +38,10 @@
         text-align: center;
     }
     #image{
-        width: 165px;
+        padding-top: 30px;
+        width: 250px;
         height: auto;
-        margin-left:275px;
+        margin-left:265px;
     }
     #info{
         float: right;
