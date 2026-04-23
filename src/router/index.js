@@ -15,6 +15,9 @@ const router = createRouter({
     {
         path: '/oneProduct/:categoryID/:id',
         component: () => import('../views/productInfo.vue')
+    },{
+      path:'/checkout',
+      component: () => import('../views/checkoutView.vue')
     },
 
   ],

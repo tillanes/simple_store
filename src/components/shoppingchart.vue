@@ -1,6 +1,10 @@
 <script setup>
 import { useCart } from '@/stores/cart';
-import {ref, computed, watch} from 'vue'
+import {ref, computed, watch} from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
 
 const store = useCart()
 const showBasket = ref(false)
@@ -25,7 +29,7 @@ const showLogo = computed(() => store.count > 0)
     <br>
     <strong id="totalItems">Total items: {{ store.count }}</strong>
     <strong id="totalPrice">Total price: {{ store.price }}€</strong>
-    <button id="checkout">Check out</button>
+    <button id="checkout" @click="router.push('/checkout')">Check out</button>
     </div>
 </template>
 
